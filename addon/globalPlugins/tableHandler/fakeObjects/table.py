@@ -39,6 +39,7 @@ from logHandler import log
 from scriptHandler import getLastScriptRepeatCount, script
 import speech
 
+from .. import brailleCompat
 from ..behaviors import Cell, Row, TableManager
 from ..tableUtils import getColumnSpanSafe, getRowSpanSafe
 from ..textInfoUtils import WindowedProxyTextInfo, getField
@@ -194,7 +195,7 @@ class ResizingCell(FakeObject):
 		
 		if (
 			config.conf["tableHandler"]["brailleSetColumnWidthWithRouting"]
-			and isinstance(gesture, braille.BrailleDisplayGesture)
+			and isinstance(gesture, brailleCompat.BrailleDisplayGesture)
 			and gesture.id == "routing"
 		):
 			return None

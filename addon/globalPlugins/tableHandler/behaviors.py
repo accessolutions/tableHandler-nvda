@@ -48,6 +48,7 @@ import vision
 from globalPlugins.lastScriptUntimedRepeatCount import getLastScriptUntimedRepeatCount
 from globalPlugins.withSpeechMuted import speechUnmutedFunction
 
+from . import brailleCompat
 from .brailleUtils import (
 	TabularBrailleBuffer,
 	brailleCellsDecimalStringToIntegers,
@@ -68,7 +69,7 @@ addonHandler.initTranslation()
 SCRIPT_CATEGORY = "TableHandler"
 
 
-class CellRegion(braille.TextInfoRegion):
+class CellRegion(brailleCompat.TextInfoRegion):
 	
 	def routeTo(self, braillePos):
 		cell = self.obj
@@ -96,7 +97,7 @@ class ColumnSeparatorPosition(enum.Enum):
 	EOW_AFTER_SEL = enum.auto()
 
 
-class ColumnSeparatorRegion(braille.Region):
+class ColumnSeparatorRegion(brailleCompat.Region):
 	
 	SCHEMES = {
 		"bar": {
@@ -252,7 +253,7 @@ class RowRegionBuffer(TabularBrailleBuffer):
 		# To do this, break after the furthest possible space.
 		cells = self.brailleCells
 		for index in range(endPos - 1, self.windowStartPos - 1, -1):
-			if cells[index] in (0, braille.SELECTION_SHAPE):
+			if cells[index] in (0, brailleCompat.SELECTION_SHAPE):
 				return index
 		return endPos
 	
@@ -279,7 +280,7 @@ class RowRegionBuffer(TabularBrailleBuffer):
 					# Only scroll to the start of this region.
 					restrictPos = regionStart
 					break
-				elif config.conf["braille"]["focusContextPresentation"] != braille.CONTEXTPRES_CHANGEDCONTEXT:
+				elif config.conf["braille"]["focusContextPresentation"] != brailleCompat.CONTEXTPRES_CHANGEDCONTEXT:
 					# We aren't currently dealing with context change presentation
 					# thus, we only need to consider the last region
 					# since it doesn't have focusToHardLeftSet, the window start position isn't restricted
@@ -306,7 +307,7 @@ class RowRegionBuffer(TabularBrailleBuffer):
 			except ValueError:
 				firstZero = endPos
 			try:
-				firstSel = cells.index(braille.SELECTION_SHAPE, startPos - 1, endPos)
+				firstSel = cells.index(brailleCompat.SELECTION_SHAPE, startPos - 1, endPos)
 			except ValueError:
 				firstSel = endPos
 			startPos = min(firstZero, firstSel)
@@ -314,7 +315,7 @@ class RowRegionBuffer(TabularBrailleBuffer):
 				raise ValueError()
 			# Skip past spaces.
 			for startPos in range(startPos, endPos):
-				if cells[startPos] not in (0, braille.SELECTION_SHAPE):
+				if cells[startPos] not in (0, brailleCompat.SELECTION_SHAPE):
 					break
 		except ValueError:
 			pass
@@ -366,7 +367,7 @@ class RowRegionBuffer(TabularBrailleBuffer):
 				# first cell of the next row, matching the legacy slicing
 				# behaviour used by NVDA <= 2024.3.1.
 				for index in range(end - 1, start - 1, -1):
-					if cells[index] in (0, braille.SELECTION_SHAPE):
+					if cells[index] in (0, brailleCompat.SELECTION_SHAPE):
 						end = index
 						break
 			self._windowRowBufferOffsets.append((start, end))
@@ -385,7 +386,7 @@ class RowRegionBuffer(TabularBrailleBuffer):
 		if colNum == cell.table._currentColumnNumber:
 			if config.conf["tableHandler"]["brailleShowSelection"]:
 				brailleCells[:] = [
-					brailleCell | braille.SELECTION_SHAPE
+					brailleCell | brailleCompat.SELECTION_SHAPE
 					for brailleCell in brailleCells[:]
 				]
 		from .fakeObjects.table import ResizingCell
@@ -401,7 +402,7 @@ class RowRegionBuffer(TabularBrailleBuffer):
 				obj.cell.columnsAfterInBrailleWindow += 1
 
 
-class RowRegion(braille.TextInfoRegion):
+class RowRegion(brailleCompat.TextInfoRegion):
 	
 	def __init__(self, cell):
 		super().__init__(obj=cell)
@@ -524,7 +525,7 @@ class RowRegion(braille.TextInfoRegion):
 			elif isinstance(obj, ColumnSeparator):
 				region = ColumnSeparatorRegion(obj)
 			else:
-				region = braille.NVDAObjectRegion(obj)
+				region = brailleCompat.NVDAObjectRegion(obj)
 			region.width = width
 			yield region
 	

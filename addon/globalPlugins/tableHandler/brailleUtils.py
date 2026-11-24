@@ -32,8 +32,10 @@ import braille
 from buildVersion import version_detailed as NVDA_VERSION
 from logHandler import log
 
+from . import brailleCompat
 
-class TabularBrailleBuffer(braille.BrailleBuffer):
+
+class TabularBrailleBuffer(brailleCompat.BrailleBuffer):
 	
 	def __init__(self):
 		super().__init__(handler=braille.handler)
