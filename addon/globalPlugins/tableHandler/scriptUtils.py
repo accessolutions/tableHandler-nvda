@@ -135,20 +135,20 @@ def getScriptInfoMainGestureDetails(scriptInfo):
 	main = mainBySource.get(source)
 	isKeyboardGesture = True
 	if not main:
-		for layout in KeyboardInputGesture.LAYOUTS:  # Only 1 will match effective bindings
+		for layout in KeyboardInputGesture.LAYOUTS.values():  # Only 1 will match effective bindings
 			source = translate("%s keyboard") % layout
 			main = mainBySource.get(source)
 			if main:
 				break
 	if not main:
-		source, main = next(mainBySource.items())
+		source, main = next(iter(mainBySource.items()))
 		isKeyboardGesture = False
 	return isKeyboardGesture, source, main
 
 
 def getScriptGestureMenuHint(scriptCls, script, obj=None, ancestors=None):
 	scriptInfo = getScriptInfo(scriptCls, script, obj=obj, ancestors=ancestors)
-	if not scriptInfo:
+	if not scriptInfo or not scriptInfo.gestures:
 		return None
 	isKeyboardGesture, source, main = getScriptInfoMainGestureDetails(scriptInfo)
 	if isKeyboardGesture:
@@ -160,7 +160,7 @@ def getScriptGestureMenuHint(scriptCls, script, obj=None, ancestors=None):
 
 def getScriptGestureTutorMessage(scriptCls, script, obj=None, ancestors=None, doc=None):
 	scriptInfo = getScriptInfo(scriptCls, script, obj=obj, ancestors=ancestors)
-	if not scriptInfo:
+	if not scriptInfo or not scriptInfo.gestures:
 		return None
 	isKeyboardGesture, source, main = getScriptInfoMainGestureDetails(scriptInfo)
 	if isKeyboardGesture:
