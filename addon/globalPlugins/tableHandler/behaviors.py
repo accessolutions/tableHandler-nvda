@@ -1680,12 +1680,12 @@ class TableManager(ScriptableObject):
 		if not num:
 			ui.message(translate("Not in a table cell"))
 			return
-		if num == self._tableConfig["rowHeaderRowNumber"]:
+		if num == self._tableConfig["columnHeaderRowNumber"]:
 			# Translators: Reported when attempting to mark a row
 			msg = _("This row is already marked as column header.")
 			hint = getScriptGestureTutorMessage(
 				TableManager,
-				self.script_setRowHeader,
+				self.script_setColumnHeader,
 				# Translators: The {command} portion of a script hint message
 				doc=_("reset")
 			)
