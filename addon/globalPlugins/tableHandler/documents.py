@@ -48,6 +48,7 @@ import nvwave
 import scriptHandler
 import speech
 import textInfos
+import treeInterceptorHandler
 from treeInterceptorHandler import TreeInterceptor
 import ui
 from virtualBuffers import VirtualBuffer
